@@ -1,33 +1,27 @@
-let successMessage = document.getElementById("successMessage")
-let errorMessage = document.getElementById("errorMessage")
-let tipMessage = document.getElementById("tipMessage")
-let email = document.getElementById("email")
-let password = document.getElementById("password")
-
+let successMessage = document.getElementById("successMessage");
+let errorMessage = document.getElementById("errorMessage");
+let tipMessage = document.getElementById("tipMessage");
+let email = document.getElementById("email");
+let password = document.getElementById("password");
 
 let user = "admin@admin";
 let pass = "admin123";
 
-function addLogin(){
-successMessage.innerHTML = "";
-errorMessage.innerHTML = "";
-tipMessage.innerHTML = "";
+function addLogin() {
+  successMessage.innerHTML = "";
+  errorMessage.innerHTML = "";
+  tipMessage.innerHTML = "";
 
-    const emailValue = email.value
-    const passwordValue = password.value
+  const emailValue = email.value;
+  const passwordValue = password.value;
 
-    
-  if (
-    emailValue.trim() === "" ||
-    passwordValue.trim() === "" 
-  ) {
-    alert("Bütün xanaları doldurun!");
+  if (emailValue.trim() === "" || passwordValue.trim() === "") {
+    alert("⚠️ Bütün xanaları doldurun!");
     return;
   }
 
-
-if(!emailValue.includes('@')){
-     return ( tipMessage.innerHTML=`<div
+  if (!emailValue.includes("@") && !emailValue.includes(".")) {
+    return (tipMessage.innerHTML = `<div
       class="bg-blue-50 text-sm p-3 rounded-md flex flex-col gap-3 border border-blue-100 sm:items-center sm:flex-row dark:bg-blue-900/20 dark:border-blue-800/40"
       role="alert">
       <div class="flex items-center gap-2.5 text-blue-900 font-medium dark:text-blue-300">
@@ -42,16 +36,18 @@ if(!emailValue.includes('@')){
          </svg>
          <p>Info!</p>
       </div>
-       <p class="text-red-900 dark:text-red-400">Tip Xətası aldınız, Zəhmət olmasa Login və ya şifrəni yoxlayın</p>
+       <p class="text-red-900 dark:text-red-400">⚠️ Email düzgün formatda deyil!</p>
    </div>
 
 </div>
      
-   </div>`)  (tipMessage.style.display = "block")
-}
-else if(emailValue === user && passwordValue == pass  &&  passwordValue.length  > 6){
-
-        (successMessage.innerHTML=`
+   </div>`)((tipMessage.style.display = "block"));
+  } else if (
+    emailValue === user &&
+    passwordValue == pass &&
+    passwordValue.length > 8
+  ) {
+    (successMessage.innerHTML = `
         <div
       class="bg-green-50 text-sm p-3 rounded-md flex flex-col gap-3 border border-green-100 sm:items-center sm:flex-row dark:bg-green-900/20 dark:border-green-800/40"
       role="alert">
@@ -67,12 +63,10 @@ else if(emailValue === user && passwordValue == pass  &&  passwordValue.length  
          </svg>
          <p>Success!</p>
       </div>
-      <p class="text-green-900 dark:text-green-400">Bu, diqqətinizi tələb edən bir uğur mesajıdır.</p>
-   </div>`) 
-    (successMessage.style.display = "block")
-}
-else{
-   ( errorMessage.innerHTML=`<div
+      <p class="text-green-900 dark:text-green-400">✅ Uğurla daxil oldunuz!</p>
+   </div>`)((successMessage.style.display = "block"));
+  } else {
+    (errorMessage.innerHTML = `<div
       class="bg-red-50 text-sm p-3 rounded-md flex flex-col gap-3 border border-red-100 sm:items-center sm:flex-row dark:bg-red-900/20 dark:border-red-800/40"
       role="alert">
       <div class="flex items-center gap-2.5 text-red-900 font-medium dark:text-red-300">
@@ -87,21 +81,19 @@ else{
          </svg>
          <p>Error!</p>
       </div>
-      <p class="text-red-900 dark:text-red-400">Bu, diqqətinizi tələb edən bir səhv mesajıdır.</p>
-   </div>`) 
-    (errorMessage.style.display = "block")
-}
+      <p class="text-red-900 dark:text-red-400">❌ Email və ya şifrə yanlışdır!</p>
+   </div>`)(errorMessage.style.display = "block")
+  }
 
-    setTimeout(() => {
-        successMessage.innerHTML = "";
+  setTimeout(() => {
+    successMessage.innerHTML = "";
     errorMessage.innerHTML = "";
     tipMessage.innerHTML = "";
-         email.value = ''
-    password.value = ''
-    }, 5000);
-
+    email.value = "";
+    password.value = "";
+  }, 3000);
 }
 
-
-
-
+function showPassword(){
+   password.type === "password" ? password.type = "text" : password.type = "password"
+}
