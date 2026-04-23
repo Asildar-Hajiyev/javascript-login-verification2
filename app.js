@@ -20,7 +20,7 @@ function addLogin() {
     return;
   }
 
-  if (!emailValue.includes("@") && !emailValue.includes(".")) {
+  if (!emailValue.includes("@")) {
     return (tipMessage.innerHTML = `<div
       class="bg-blue-50 text-sm p-3 rounded-md flex flex-col gap-3 border border-blue-100 sm:items-center sm:flex-row dark:bg-blue-900/20 dark:border-blue-800/40"
       role="alert">
@@ -45,7 +45,7 @@ function addLogin() {
   } else if (
     emailValue === user &&
     passwordValue == pass &&
-    passwordValue.length > 8
+    passwordValue.length > 7
   ) {
     (successMessage.innerHTML = `
         <div
@@ -89,6 +89,10 @@ function addLogin() {
     successMessage.innerHTML = "";
     errorMessage.innerHTML = "";
     tipMessage.innerHTML = "";
+    
+    successMessage.style.display = "none"
+    errorMessage.style.display = "none"
+    tipMessage.style.display = "none"
     email.value = "";
     password.value = "";
   }, 3000);
